@@ -283,6 +283,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .finale .actions::after { background: var(--ink); }
 
 .section { padding-block: clamp(56px, 7vw, 104px); }
+/* opening and reply read as one block: tighter seam between them */
+#opening { padding-bottom: clamp(28px, 3.5vw, 52px); }
+#rsvp { padding-top: clamp(24px, 3vw, 44px); }
 
 .opening__grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: 36px; align-items: end; }
 .date { grid-column: 1 / span 5; display: flex; align-items: flex-start; gap: 0.14em; line-height: 0.78; }
@@ -299,7 +302,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .fact a { border-bottom: 1px solid var(--rule); transition: border-color 500ms var(--ease); }
 .fact a:hover { border-color: var(--ink); }
 
-.sponsor { margin-top: clamp(40px, 5vw, 64px); display: flex; align-items: center; gap: clamp(24px, 3vw, 40px); flex-wrap: wrap; }
+.sponsor { margin-top: clamp(40px, 5vw, 64px); display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
 .sponsor__name { font-size: clamp(1.3rem, 1.6vw, 1.5rem); font-weight: 600; letter-spacing: 0.04em; }
 .sponsor__logo { height: clamp(84px, 8vw, 112px); width: auto; display: block; }
 
