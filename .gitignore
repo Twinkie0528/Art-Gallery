@@ -1,0 +1,32 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+$RECYCLE.BIN/
+
+# Editors / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Claude Code local settings & Playwright MCP output
+.claude/settings.local.json
+.playwright-mcp/
+
+# Dependencies / build output (if any are added later)
+node_modules/
+dist/
+.cache/
+
+# Secrets / env
+.env
+.env.*
+
+# Logs & temp
+*.log
+*.tmp
+
+# Exact duplicates of asset/web/hero-*-loop.mp4 (not used by the site)
+asset/video/

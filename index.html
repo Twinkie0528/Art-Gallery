@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>С. Батцоож — Хүлгийн заяа · Үзэсгэлэнгийн нээлт 2026.12.09</title>
+<meta name="description" content="Зураач, Доктор (Ph.D) Сүхбаярын Батцоожийн «Хүлгийн заяа» бие даасан уран бүтээлийн үзэсгэлэнгийн нээлт. 2026 оны 12 сарын 09, 15:00 цаг, Монголын уран зургийн галерей.">
+
+<!-- Social preview. SITE_URL: replace https://example.mn with the real address once the site is hosted. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="С. Батцоож — Хүлгийн заяа">
+<meta property="og:description" content="Бие даасан уран бүтээлийн үзэсгэлэнгийн нээлт · 2026.12.09 · 15:00 · Монголын уран зургийн галерей">
+<meta property="og:image" content="https://example.mn/asset/web/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://example.mn/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F3EEE6">
+<link rel="icon" type="image/svg+xml" href="asset/web/mark.svg">
+
+<script>document.documentElement.classList.add("js");</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="asset/web/hero-intro-poster.webp" media="(min-aspect-ratio: 4/5)">
+<link rel="preload" as="image" type="image/webp" fetchpriority="high" href="asset/web/hero-painting-poster.webp" media="(max-aspect-ratio: 4/5)">
+
+<style>
+/* ============================== TOKENS ============================== */
+:root {
+	--canvas: #F3EEE6;          /* primed canvas, as on the unpainted edge of IMG_4685 */
+	--ink: #24211E;
+	--muted: #5E5850;           /* ≈ 6:1 on --canvas */
+	--rule: rgba(36, 33, 30, 0.18);
+	--red: #C8161D;             /* the print card's red */
+	--ivory: #F6F1E8;
+
+	/* painted fields cut from the works themselves */
+	--tex-red-edge: url(asset/web/tex-red-edge.webp);
+	--tex-teal: url(asset/web/tex-teal-v.webp);
+	--band-teal: url(asset/web/band-teal.webp);
+	--band-red: url(asset/web/band-red.webp);
+	--band-yellow: url(asset/web/band-yellow.webp);
+
+	--font: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+	--sans: "Manrope", "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--ease: cubic-bezier(0.65, 0, 0.35, 1);
+	--ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+	--gutter: clamp(24px, 4.6vw, 80px);
+	--max: 1480px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+	background: var(--canvas);
+	color: var(--ink);
+	font-family: var(--font);
+	font-weight: 500;
+	font-size: 18px;
+	line-height: 1.55;
+	font-variant-numeric: lining-nums;
+	-webkit-font-smoothing: antialiased;
+	overflow-x: clip;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+::selection { background: var(--red); color: var(--canvas); }
+
+.wrap { width: 100%; max-width: var(--max); margin: 0 auto; padding-inline: var(--gutter); }
+
+.label {
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--muted);
+	line-height: 1.4;
+}
+
+
+.head {
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 24px;
+	padding-top: 14px;
+	border-top: 1px solid var(--rule);
+	margin-bottom: clamp(28px, 4vw, 52px);
+}
+.head .num { margin-right: 1em; color: var(--ink); }
+.head > :first-child { white-space: nowrap; }
+
+/* Reveal only when JS runs: without JS nothing is hidden */
+.js [data-reveal] {
+	opacity: 0;
+	transform: translate3d(0, 24px, 0);
+	transition: opacity 1.3s var(--ease-out), transform 1.5s var(--ease-out);
+	transition-delay: calc(var(--d, 0) * 120ms);
+}
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* ============================== HERO ============================== */
+/* A pinned track. At the top the artist's film fills the screen; scrolling folds it
+   into the painting's place in the cream layout (title left, painting right). */
+.intro { position: relative; height: 210vh; height: 210svh; }
+.intro__pin { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 520px; overflow: hidden; }
+
+/* the cream layout the film settles into */
+.edge {
+	position: absolute; top: 0; bottom: 0; left: 0;
+	width: clamp(12px, 1.6vw, 26px);
+	background: var(--tex-red-edge) left top / 100% auto repeat-y;
+	transform: scaleX(-1);
+}
+.hero {
+	position: relative;
+	height: 100%;
+	display: grid;
+	grid-template-columns: repeat(12, 1fr);
+	column-gap: 24px;
+	align-items: center;
+	padding-block: clamp(32px, 6vh, 64px);
+}
+.hero__intro { grid-column: 1 / span 5; align-self: start; padding-top: 1vh; container-type: inline-size; position: relative; z-index: 2; }
+.hero__art { grid-column: 6 / -1; justify-self: end; position: relative; height: calc(100svh - 2 * clamp(32px, 6vh, 64px) - 40px); aspect-ratio: 1088 / 1400; }
+.hero__slot { position: absolute; inset: 0; z-index: 1; }
+.hero__band { position: absolute; z-index: 0; top: -50vh; bottom: 12%; right: calc(-1 * var(--gutter) - 2px); width: 62%; background: var(--tex-teal) center / cover; }
+.hero__artist { font-size: clamp(1.35rem, 1.9vw, 1.8rem); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.hero__title {
+	margin-top: 0.3em;
+	font-size: min(19.5cqi, 10rem);   /* "ХҮЛГИЙН" ≈ 4.75em: always fits its column */
+	font-weight: 500;
+	line-height: 0.86;
+	color: var(--red);
+}
+.hero__title span { display: block; }
+/* these arrive as the film folds in (JS drives --k from 0 to 1) */
+.js .edge, .js .hero__band, .js .hero__intro { opacity: var(--k, 0); }
+.js .hero__intro { transform: translate3d(0, calc((1 - var(--k, 0)) * 24px), 0); }
+
+/* the film */
+.frame {
+	position: absolute; z-index: 5;
+	left: 0; top: 0; width: 100%; height: 100%;
+	overflow: hidden;
+	background: #2a1a12;
+	color: var(--ivory);
+	box-shadow: 0 30px 50px -32px rgba(36, 33, 30, calc(var(--e, 0) * 0.5));
+	will-change: left, top, width, height;
+}
+.frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.frame__b { opacity: 0; }
+.frame__shade {
+	position: absolute; inset: 0;
+	background:
+		linear-gradient(0deg, rgba(14, 9, 6, 0.5) 0%, rgba(14, 9, 6, 0) 30%);
+}
+.frame__text { position: absolute; left: 0; right: 0; bottom: clamp(28px, 6vh, 64px); display: flex; justify-content: center; }
+.cue {
+	display: flex; flex-direction: column; align-items: center; gap: 14px;
+	font-family: var(--sans); font-size: 13px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+	color: var(--ivory); text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
+}
+.cue i { display: block; width: 1px; height: 46px; background: rgba(246, 241, 232, 0.35); position: relative; overflow: hidden; }
+.cue i::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--ivory); animation: cue 2.4s var(--ease) infinite; }
+@keyframes cue { to { top: 100%; } }
+
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 0.5em, 0); } to { opacity: 1; transform: none; } }
+@keyframes surface { from { opacity: 0; clip-path: inset(0 -50% 100% -50%); transform: translate3d(0, 0.16em, 0); } to { opacity: 1; clip-path: inset(-50% -50% -50% -50%); transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.frame video { animation: fade 1.8s var(--ease) both; }
+.cue { animation: rise 1.2s var(--ease-out) 1.2s both; }
+
+/* ======================= STORY (invitation + works) ======================= */
+/* A tall track; the stage inside it is pinned. Scroll position picks the painting
+   and splits the invitation text in, word by word. */
+.story { position: relative; height: 320vh; height: 320svh; }
+.story__pin {
+	position: sticky; top: 0;
+	height: 100vh; height: 100svh;
+	overflow: hidden;
+	color: var(--ivory);
+	isolation: isolate;
+}
+/* the painting itself, as the room's light — blurred, never greyed */
+.story__bg { position: absolute; inset: -6%; z-index: -2; opacity: 0; transition: opacity 1.2s var(--ease), transform 1.6s var(--ease); transform: scale(1.08); }
+.story__bg.is-on { opacity: 1; transform: scale(1); }
+.story__bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(34px) saturate(1.15); }
+.story__pin::after {
+	content: ""; position: absolute; inset: 0; z-index: -1;
+	background: linear-gradient(90deg, rgba(12, 9, 7, 0.72) 0%, rgba(12, 9, 7, 0.5) 38%, rgba(12, 9, 7, 0.16) 72%, rgba(12, 9, 7, 0.08) 100%);
+}
+.story__text { font-family: var(--sans); text-shadow: 0 2px 22px rgba(0, 0, 0, 0.45); }
+
+.story__grid {
+	height: 100%;
+	display: grid;
+	grid-template-columns: repeat(12, 1fr);
+	column-gap: 24px;
+	align-items: center;
+}
+.story__text { grid-column: 1 / span 5; position: relative; align-self: stretch; z-index: 4; container-type: inline-size; }
+.story__stage { grid-column: 7 / -1; container-type: inline-size; height: 100%; }
+
+.story__meta {
+	position: absolute; top: clamp(24px, 5vh, 48px); left: 0; right: 0;
+	display: flex; justify-content: space-between; align-items: baseline;
+	padding-top: 14px; border-top: 1px solid rgba(246, 241, 232, 0.35);
+}
+.story__meta .label, .story__meta .num { color: var(--ivory); }
+.story__meta .num { margin-right: 1em; }
+.story__count { font-size: 17px; font-weight: 600; letter-spacing: 0.06em; }
+.story__count span { opacity: 0.7; }
+
+/* the invitation builds up: each step adds its lines under the previous ones */
+.panels { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: clamp(16px, 2.6vh, 30px); }
+.panel .w { display: inline-block; }
+/* words are written one after another; --i is the word index, --gap the pace */
+.js .panel .w {
+	opacity: 0;
+	transform: translate3d(0, 0.5em, 0);
+	filter: blur(8px);
+	transition: opacity 0.7s var(--ease-out), transform 0.9s var(--ease-out), filter 0.7s var(--ease-out);
+	transition-delay: calc(var(--i) * var(--gap, 180ms));
+}
+.js .panel.is-typed .w { opacity: 1; transform: none; filter: none; }
+
+.panel__cred { font-size: clamp(1rem, 1.3vw, 1.25rem); font-weight: 500; line-height: 1.55; letter-spacing: 0.005em; opacity: 0.92; }
+.panel__name { font-size: min(9.6cqi, 4.6rem);   /* БАТЦООЖИЙН in Manrope ≈ 8.2em */ line-height: 1; font-weight: 800; letter-spacing: -0.01em; }
+.panel__name small { display: block; font-size: 0.4em; font-weight: 500; margin-bottom: 0.3em; opacity: 0.9; letter-spacing: 0.02em; }
+.panel__title { font-size: min(10.5cqi, 4.4rem); line-height: 1; font-weight: 800; letter-spacing: -0.005em; color: #FF5A3C; margin-bottom: 0.4em; }
+.panel__body { font-size: clamp(1.05rem, 1.4vw, 1.35rem); font-weight: 500; line-height: 1.5; }
+
+.story__bar { position: absolute; bottom: clamp(24px, 5vh, 48px); left: 0; right: 0; display: flex; gap: 8px; }
+.arrow { width: 52px; height: 52px; display: inline-grid; place-items: center; border: 1px solid rgba(246, 241, 232, 0.6); transition: background-color 500ms var(--ease), color 500ms var(--ease); }
+.arrow:hover { background: var(--ivory); color: var(--ink); }
+.arrow svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.2; fill: none; }
+.progress { flex: 1; align-self: center; height: 1px; background: rgba(246, 241, 232, 0.3); margin-left: 16px; }
+.progress span { display: block; height: 100%; background: var(--ivory); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+
+/* 3D stack — the voyage-slider idea, driven by scroll */
+.stage { --h: min(68vh, 720px, 84cqi);   /* bounded by height AND by its own column, so the side paintings never reach the text */ position: relative; display: grid; place-items: center; height: 100%; user-select: none; }
+.work {
+	grid-area: 1 / 1;
+	height: var(--h);
+	aspect-ratio: var(--ar);
+	transform: perspective(1400px) translate3d(var(--tx), 0, 0) rotateY(var(--ry)) scale(var(--s));
+	transition: transform 1.2s var(--ease), opacity 1.2s var(--ease);
+	will-change: transform;
+}
+.work[data-pos="current"] { --tx: 0px; --ry: 0deg; --s: 1; z-index: 3; }
+.work[data-pos="next"] { --tx: calc(var(--h) * 0.5); --ry: -36deg; --s: 0.78; z-index: 2; cursor: pointer; }
+.work[data-pos="prev"] { --tx: calc(var(--h) * -0.5); --ry: 36deg; --s: 0.78; z-index: 2; cursor: pointer; }
+.work__inner { width: 100%; height: 100%; transform: rotateX(var(--rx, 0deg)) rotateY(var(--rz, 0deg)); }
+.work img { width: 100%; height: 100%; object-fit: contain; box-shadow: 0 34px 60px -28px rgba(0, 0, 0, 0.6); }
+
+/* ======================= OPENING + RSVP (finale) ======================= */
+.finale { position: relative; overflow: hidden; }
+/* the traced horse, large, drawn by the scroll */
+.finale__horse {
+	position: absolute; z-index: 0;
+	top: 4%; right: max(-4vw, -60px);
+	height: 92%; width: auto;
+	fill: none; stroke: var(--ink); stroke-width: 1.2px; opacity: 0.5;
+	pointer-events: none;
+}
+.finale__horse path { vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: var(--draw, 0); }
+.js .finale__horse path { --draw: 1; }
+.finale .wrap { position: relative; z-index: 1; }
+/* rules stop where they first meet the drawing (JS sets --rw / --rwb; 100% when they never meet it) */
+.finale .head, .finale .fact, .finale .actions { border-top: 0; position: relative; }
+.finale .fact:last-child { border-bottom: 0; }
+.finale .head::before, .finale .fact::before, .finale .actions::after, .finale .fact:last-child::after {
+	content: ""; position: absolute; left: 0; height: 1px; background: var(--rule); pointer-events: none;
+}
+.finale .head::before, .finale .fact::before, .finale .actions::after { top: 0; width: var(--rw, 100%); }
+.finale .fact:last-child::after { bottom: 0; width: var(--rwb, 100%); }
+.finale .actions::after { background: var(--ink); }
+
+.section { padding-block: clamp(56px, 7vw, 104px); }
+
+.opening__grid { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; row-gap: 36px; align-items: end; }
+.date { grid-column: 1 / span 5; display: flex; align-items: flex-start; gap: 0.14em; line-height: 0.78; }
+.date__day { font-size: clamp(8rem, 20vw, 17rem); font-weight: 400; letter-spacing: -0.02em; }
+.date__mo { display: flex; flex-direction: column; gap: 10px; padding-top: 0.45em; font-size: clamp(1.6rem, 2.6vw, 2.4rem); line-height: 1.05; }
+.date__mo span:last-child { font-size: 0.62em; color: var(--muted); }
+
+.facts { grid-column: 6 / span 5; }
+.fact { display: grid; grid-template-columns: 8em 1fr; gap: 16px; padding: 16px 0 18px; border-top: 1px solid var(--rule); align-items: baseline; }
+.fact:last-child { border-bottom: 1px solid var(--rule); }
+.fact dd { font-size: clamp(1.4rem, 1.9vw, 1.7rem); font-weight: 600; line-height: 1.25; }
+.fact dd small { display: block; margin-top: 4px; font-size: 0.72em; color: var(--muted); font-weight: 500; }
+.fact .is-red { color: var(--red); font-size: clamp(1.9rem, 2.7vw, 2.5rem); line-height: 1; }
+.fact a { border-bottom: 1px solid var(--rule); transition: border-color 500ms var(--ease); }
+.fact a:hover { border-color: var(--ink); }
+
+.sponsor { margin-top: clamp(40px, 5vw, 64px); display: flex; align-items: center; gap: clamp(24px, 3vw, 40px); flex-wrap: wrap; }
+.sponsor__name { font-size: clamp(1.3rem, 1.6vw, 1.5rem); font-weight: 600; letter-spacing: 0.04em; }
+.sponsor__logo { height: clamp(84px, 8vw, 112px); width: auto; display: block; }
+
+.rsvp__line { font-size: clamp(2.8rem, 6.4vw, 6.2rem); font-weight: 500; line-height: 0.98; max-width: 14ch; margin-bottom: clamp(32px, 4vw, 52px); }
+.rsvp__line span { color: var(--red); }
+.actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--ink); max-width: 820px; }
+.btn { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 20px 22px 24px 0; isolation: isolate; transition: color 600ms var(--ease), padding 600ms var(--ease); }
+.btn + .btn { padding-left: 22px; border-left: 1px solid var(--rule); }
+.btn::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--red); transform: scaleY(0); transform-origin: 50% 0; transition: transform 600ms var(--ease); }
+.btn:hover { color: var(--canvas); padding-left: 22px; }
+.btn:hover::before { transform: scaleY(1); }
+.btn:hover .label { color: rgba(243, 238, 230, 0.85); }
+.btn__main { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: clamp(1.55rem, 2.2vw, 2rem); font-weight: 600; line-height: 1.15; }
+.btn svg { flex: none; width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.3; fill: none; }
+
+.foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px calc(24px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }
+.foot__mark { height: 30px; width: auto; fill: var(--red); }
+
+/* ============================ RESPONSIVE ============================ */
+@media (max-width: 900px) {
+	body { font-size: 17px; }
+	.intro { height: 190vh; height: 190svh; }
+	.hero { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 28px; padding-block: 28px 32px; }
+	.hero__intro { align-self: stretch; }   /* container-sized: must not shrink-to-fit */
+	.hero__art { justify-self: auto; height: auto; width: 82%; margin-left: auto; }
+	.hero__band { top: -9%; bottom: 14%; width: 70%; }
+	.story__pin::after { background: linear-gradient(0deg, rgba(12, 9, 7, 0.82) 0%, rgba(12, 9, 7, 0.55) 40%, rgba(12, 9, 7, 0.18) 75%); }
+
+	.story__grid { display: flex; flex-direction: column; justify-content: flex-start; padding-top: 76px; padding-bottom: 88px; }
+	.story__stage { order: 1; height: 34svh; flex: none; align-self: stretch; width: 100%; }
+	.story__text { order: 2; flex: 1; align-self: stretch; position: static; }
+	.story__meta { top: 20px; left: var(--gutter); right: var(--gutter); }
+	.story__bar { left: var(--gutter); right: var(--gutter); bottom: 20px; }
+	.panels { top: calc(76px + 34svh + 18px); bottom: auto; left: var(--gutter); right: var(--gutter); transform: none; gap: 12px; }
+	.stage { --h: min(31svh, 62vw); }
+	.work[data-pos="next"] { --tx: calc(var(--h) * 0.52); }
+	.work[data-pos="prev"] { --tx: calc(var(--h) * -0.52); }
+	.panel__cred { font-size: 0.9rem; line-height: 1.45; }
+	.panel__body { font-size: 0.98rem; line-height: 1.45; }
+	.panel__name { font-size: 10cqi; }
+	.panel__title { font-size: 10.5cqi; margin-bottom: 0.3em; }
+
+	.finale__horse { height: 60%; top: 2%; right: -18vw; opacity: 0.22; }
+	.date, .facts { grid-column: 1 / -1; }
+	.fact { grid-template-columns: 1fr; gap: 4px; }
+	.actions { grid-template-columns: 1fr; }
+	.btn + .btn { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
+	.btn:hover { padding-left: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation: none !important; transition-duration: 1ms !important; transition-delay: 0ms !important; }
+	.js [data-reveal] { opacity: 1; transform: none; }
+	.js .panel .w { opacity: 1; transform: none; filter: none; }
+	.js .finale__horse path { --draw: 0; }
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<!-- ================================ HERO ================================ -->
+<section class="intro" data-intro>
+	<div class="intro__pin">
+		<span class="edge" aria-hidden="true"></span>
+		<header class="hero wrap">
+			<div class="hero__intro">
+				<p class="hero__artist">С. Батцоож</p>
+				<h1 class="hero__title" aria-label="Хүлгийн заяа"><span>ХҮЛГИЙН</span><span>ЗАЯА</span></h1>
+			</div>
+			<div class="hero__art">
+				<span class="hero__band" aria-hidden="true"></span>
+				<div class="hero__slot" data-slot></div>
+			</div>
+		</header>
+
+		<!-- the artist's films: A = landscape (wide screens, opening), B = the whole painting (phones; and what A folds into) -->
+		<div class="frame" data-frame aria-hidden="true">
+			<video class="frame__a" muted playsinline autoplay loop preload="metadata" disablepictureinpicture poster="asset/web/hero-intro-poster.webp">
+				<source src="asset/web/hero-intro-1280.mp4" type="video/mp4" media="(min-aspect-ratio: 4/5) and (max-width: 1366px)">
+				<source src="asset/web/hero-intro-1920.mp4" type="video/mp4" media="(min-aspect-ratio: 4/5)">
+			</video>
+			<video class="frame__b" muted playsinline loop preload="metadata" disablepictureinpicture poster="asset/web/hero-painting-poster.webp">
+				<source src="asset/web/hero-painting-720.mp4" type="video/mp4" media="(max-width: 900px)">
+				<source src="asset/web/hero-painting-1088.mp4" type="video/mp4">
+			</video>
+			<div class="frame__shade"></div>
+			<div class="frame__text">
+				<p class="cue"><span>Доош гүйлгэнэ үү</span><i></i></p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ===================== I–II. INVITATION + WORKS (scroll story) ===================== -->
+<section class="story" id="invite" aria-label="Урилга ба бүтээлүүд">
+	<div class="story__pin">
+		<div class="story__bg is-on" data-bg><img src="asset/web/IMG_4648-600.webp" alt="" decoding="async"></div>
+		<div class="story__bg" data-bg><img src="asset/web/IMG_4643-600.webp" alt="" loading="lazy" decoding="async"></div>
+		<div class="story__bg" data-bg><img src="asset/web/IMG_4653-600.webp" alt="" loading="lazy" decoding="async"></div>
+
+		<div class="wrap story__grid">
+			<div class="story__text">
+				<div class="story__meta">
+					<span class="label"><span class="num">I.</span>Урилга</span>
+					<span class="story__count" aria-live="polite"><b data-counter>01</b> <span>/ 03</span></span>
+				</div>
+
+				<div class="panels">
+				<div class="panel" data-panel>
+					<p class="panel__cred" data-split>Монгол Улсын Боловсролын Их Сургуулийн Дүрслэх урлаг, Технологийн сургуулийн захирал, Монголын Урчуудын Эвлэлийн Удирдах зөвлөлийн дарга, Зураач, Доктор (Ph.D)</p>
+				</div>
+				<div class="panel" data-panel>
+					<h2 class="panel__name"><small data-split>Сүхбаярын</small><span data-split>БАТЦООЖИЙН</span></h2>
+				</div>
+				<div class="panel" data-panel>
+					<p class="panel__title" data-split>ХҮЛГИЙН ЗАЯА</p>
+					<p class="panel__body" data-split>бие даасан уран бүтээлийн үзэсгэлэнгийн нээлтийн үйл ажиллагаанд хүрэлцэн ирэхийг хүндэтгэн урьж байна.</p>
+				</div>
+				</div>
+
+				<div class="story__bar">
+					<button class="arrow" data-prev aria-label="Өмнөх"><svg viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
+					<button class="arrow" data-next aria-label="Дараах"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+					<div class="progress" aria-hidden="true"><span></span></div>
+				</div>
+			</div>
+
+			<div class="story__stage">
+				<div class="stage" data-stage>
+					<div class="work" data-pos="current" style="--ar: 1053 / 1600">
+						<div class="work__inner">
+							<picture>
+								<source type="image/webp" srcset="asset/web/IMG_4648-600.webp 600w, asset/web/IMG_4648-1000.webp 1000w, asset/web/IMG_4648-1400.webp 1400w" sizes="(max-width: 900px) 56vw, 30vw">
+								<img src="asset/web/IMG_4648-1000.jpg" width="1000" height="1520" decoding="async" draggable="false" alt="Шар фон дээр ороомог хэлбэртэй гурван ягаан хүлэг">
+							</picture>
+						</div>
+					</div>
+					<div class="work" data-pos="next" style="--ar: 782 / 1600">
+						<div class="work__inner">
+							<picture>
+								<source type="image/webp" srcset="asset/web/IMG_4643-600.webp 600w, asset/web/IMG_4643-1000.webp 1000w, asset/web/IMG_4643-1400.webp 1400w" sizes="(max-width: 900px) 44vw, 24vw">
+								<img src="asset/web/IMG_4643-1000.jpg" width="1000" height="2045" loading="lazy" decoding="async" draggable="false" alt="Оюу фон дээр сар руу тэмүүлсэн улаан хүлэг">
+							</picture>
+						</div>
+					</div>
+					<div class="work" data-pos="prev" style="--ar: 1054 / 1600">
+						<div class="work__inner">
+							<picture>
+								<source type="image/webp" srcset="asset/web/IMG_4653-600.webp 600w, asset/web/IMG_4653-1000.webp 1000w, asset/web/IMG_4653-1400.webp 1400w" sizes="(max-width: 900px) 56vw, 30vw">
+								<img src="asset/web/IMG_4653-1000.jpg" width="1000" height="1517" loading="lazy" decoding="async" draggable="false" alt="Улаан фон дээр нил ягаан угалзаар бүтсэн хүлгийн дүр">
+							</picture>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ======================== III–IV. OPENING + RSVP ======================== -->
+<div class="finale">
+	<!-- line drawing traced (OpenCV + spline fit) from the horse in IMG_4620; drawn by scroll -->
+	<svg class="finale__horse" viewBox="73 41 511 1321" aria-hidden="true"><path id="horse" fill-rule="evenodd" pathLength="1" d="M243 48C240 48 237 50 234 52C232 54 230 56 229 59C227 61 227 64 227 67C227 69 229 72 231 74C232 77 235 79 238 81C241 83 244 86 247 87C250 89 253 91 256 93C259 95 262 97 265 98C268 100 271 102 273 104C275 106 278 108 280 110C281 113 283 115 284 118C286 121 287 124 287 127C287 130 287 134 287 138C286 141 285 145 283 148C282 151 279 154 277 156C274 159 271 161 270 163C268 165 267 168 268 170C268 172 271 175 274 176C277 176 280 175 283 173C286 171 289 166 292 165C295 164 297 164 299 165C301 167 303 170 304 173C305 176 306 180 307 183C307 187 307 190 307 193C307 196 307 199 308 203C308 206 310 210 310 213C310 216 309 218 308 221C306 223 303 224 300 226C297 227 294 229 291 230C288 231 286 233 283 234C280 235 277 236 274 237C271 238 268 239 265 240C262 241 259 242 256 243C253 245 251 246 248 247C245 248 242 249 239 251C237 252 234 254 231 255C228 257 226 258 223 260C220 262 217 263 215 265C212 267 210 269 207 271C205 273 203 275 200 276C198 278 195 281 192 283C188 284 184 287 181 288C178 288 176 288 174 286C172 285 172 282 171 279C171 276 171 272 170 269C170 265 170 262 170 258C170 255 170 251 170 248C170 244 170 241 170 238C170 234 170 231 170 227C170 224 169 220 169 217C169 213 169 210 169 207C169 203 169 200 169 196C168 193 168 190 168 186C168 183 167 180 167 176C167 173 166 170 166 167C165 163 165 160 164 157C163 154 163 151 162 147C161 144 161 141 160 138C159 135 158 132 157 129C156 126 155 123 154 120C153 116 152 113 150 110C149 107 148 104 147 101C145 98 144 95 142 92C141 89 139 86 138 83C136 80 135 77 133 74C131 71 129 68 127 65C125 63 123 60 121 58C118 56 116 55 113 54C110 53 106 53 103 54C100 54 96 56 94 58C92 59 90 62 90 65C89 67 90 70 92 74C93 77 96 80 98 83C100 86 103 89 105 92C107 95 109 97 111 99C113 102 115 104 117 106C119 109 121 111 123 114C124 117 126 120 128 123C129 126 131 129 132 132C134 135 135 139 135 142C136 145 137 149 137 152C137 155 136 158 135 161C135 164 133 167 132 169C130 172 128 175 126 178C123 180 121 183 119 186C116 189 114 192 112 195C111 198 109 200 109 203C110 205 112 207 114 209C116 210 121 210 123 209C126 208 128 204 130 201C132 198 135 195 138 194C140 193 144 193 147 194C149 196 150 199 151 202C152 205 152 209 153 213C153 216 153 219 153 223C153 226 152 229 152 233C151 236 151 239 150 242C150 246 149 249 148 252C148 256 147 259 146 262C146 266 145 269 145 272C144 276 144 279 144 283C143 286 143 289 143 292C143 296 142 299 142 302C143 305 142 308 143 311C144 314 146 317 147 319C148 322 150 325 151 327C151 330 151 333 150 336C149 339 147 342 146 344C144 347 143 350 141 353C140 356 138 359 137 362C136 365 135 368 134 371C133 374 132 377 131 380C130 383 129 386 129 390C128 393 128 396 128 399C127 402 127 406 127 409C127 412 127 415 127 418C127 422 126 425 126 428C126 431 125 434 125 437C125 440 125 443 124 447C124 450 124 453 123 456C122 458 120 460 118 463C116 465 113 467 111 469C110 472 110 475 109 479C109 482 110 486 110 489C110 493 111 497 111 500C111 504 111 507 111 511C111 514 112 517 112 521C112 524 112 527 112 531C112 534 112 538 113 541C113 544 113 548 113 551C114 554 114 558 115 561C115 564 115 568 116 571C116 574 117 578 117 581C118 584 119 588 119 591C120 594 121 598 121 601C122 604 123 607 123 610C124 614 125 617 126 620C127 623 128 626 128 629C129 632 130 635 131 638C132 641 133 644 134 647C135 650 136 653 138 656C139 659 140 662 141 665C143 668 144 671 145 674C147 677 149 680 150 683C152 686 154 690 156 693C158 696 160 699 162 701C164 703 167 705 169 705C171 706 174 705 176 704C179 703 182 701 185 699C187 697 190 695 193 693C196 691 199 689 201 687C204 685 207 683 210 682C213 680 216 679 219 677C222 676 225 675 228 674C231 673 234 672 237 671C240 670 243 669 246 668C249 667 252 667 255 666C258 666 261 665 264 665C268 665 271 664 274 664C277 664 280 664 284 664C287 664 290 664 293 664C296 664 300 664 303 664C306 664 310 665 313 665C316 665 319 666 323 666C326 667 329 667 333 668C336 669 339 669 342 670C346 671 349 672 352 673C355 674 358 675 361 676C364 677 367 678 371 680C374 681 377 682 379 684C382 685 385 687 388 689C391 690 394 692 396 694C399 696 402 698 404 700C407 702 409 704 412 706C414 709 417 711 419 713C421 716 423 718 426 721C428 723 430 726 432 728C434 731 435 734 437 737C439 739 441 742 442 745C444 748 445 751 447 754C448 757 449 760 451 763C452 766 453 769 454 773C455 776 455 779 456 782C457 786 458 789 458 792C458 795 459 799 459 802C459 805 459 809 459 812C459 815 459 819 459 822C458 825 458 829 457 832C456 835 456 838 455 841C454 844 453 847 451 850C450 853 448 856 447 859C445 861 443 864 441 867C439 869 437 872 434 874C432 876 429 879 426 881C424 883 421 884 418 886C414 888 411 889 408 890C405 892 401 893 398 894C395 894 392 895 388 895C385 895 382 895 379 895C375 894 372 893 369 892C366 891 363 890 361 888C358 887 356 885 353 883C351 881 349 878 347 876C345 873 343 870 341 867C340 864 338 861 338 857C337 854 336 851 336 847C336 844 337 840 338 838C340 835 342 832 345 829C347 827 350 825 353 824C356 822 359 822 363 821C366 821 368 821 372 821C375 821 378 822 381 822C385 823 388 823 392 823C395 823 399 822 402 821C406 821 409 819 411 818C414 816 416 814 417 811C419 809 420 806 420 803C421 800 421 797 421 794C421 790 421 787 420 783C420 780 419 777 418 773C417 770 415 767 414 764C412 761 410 758 408 756C406 753 404 750 402 748C400 745 397 743 395 741C392 739 390 737 387 735C384 733 381 731 379 729C376 728 373 726 370 725C367 723 364 722 361 721C358 720 355 719 352 718C349 717 346 716 342 716C339 715 336 715 333 714C330 714 326 714 323 713C320 713 317 713 313 713C310 713 307 714 304 714C300 714 297 715 294 715C291 716 288 717 284 717C281 718 278 719 275 720C272 721 269 722 265 724C262 725 259 726 256 728C253 729 250 731 247 732C245 734 242 736 239 738C236 740 233 741 231 744C228 746 225 748 223 750C221 752 218 754 216 757C213 759 211 762 209 764C207 767 205 769 203 772C201 775 199 778 198 780C196 783 195 786 193 789C192 792 190 795 189 798C188 801 187 804 186 808C185 811 184 814 184 817C183 821 182 824 182 827C181 830 181 834 180 837C180 840 180 844 179 847C179 851 179 854 179 857C179 861 179 864 179 868C179 871 179 874 179 878C179 881 180 884 180 888C180 891 181 894 181 898C182 901 182 904 183 907C183 911 184 914 185 917C185 920 186 923 187 927C188 930 189 933 190 936C191 939 192 942 193 945C194 948 195 952 196 955C197 958 198 961 199 964C201 967 202 970 203 973C204 975 206 978 207 981C208 984 210 987 211 990C213 993 214 996 215 999C217 1002 218 1005 219 1008C220 1011 221 1015 222 1018C222 1021 223 1024 222 1027C222 1029 220 1031 218 1032C216 1033 213 1033 210 1032C207 1032 203 1031 200 1030C196 1029 193 1028 190 1027C187 1026 184 1025 181 1024C178 1022 176 1021 173 1020C170 1019 168 1017 165 1015C162 1014 159 1012 157 1010C154 1008 151 1006 148 1004C145 1002 142 999 140 998C137 996 134 994 131 992C128 991 126 989 123 988C120 987 118 986 115 986C113 987 111 988 109 991C107 993 105 998 104 1002C102 1005 101 1008 101 1011C100 1014 99 1016 98 1019C97 1022 95 1025 94 1028C92 1030 89 1034 87 1037C85 1040 83 1044 82 1046C81 1049 80 1052 81 1055C81 1057 83 1059 85 1061C87 1063 89 1065 92 1066C95 1068 98 1069 101 1071C104 1072 107 1073 110 1075C113 1076 116 1077 119 1078C122 1079 125 1080 129 1081C132 1082 135 1083 138 1084C141 1085 144 1086 147 1087C150 1087 153 1088 156 1089C159 1090 163 1090 166 1091C169 1092 172 1092 175 1093C178 1094 181 1094 184 1095C188 1095 191 1096 194 1096C198 1097 201 1097 204 1097C208 1098 211 1098 215 1098C218 1098 221 1098 225 1098C228 1098 231 1098 234 1098C238 1098 241 1098 244 1098C247 1098 251 1097 254 1098C257 1098 260 1098 262 1099C264 1101 266 1102 268 1105C269 1107 270 1111 270 1114C271 1117 271 1121 272 1125C272 1129 272 1133 272 1136C272 1140 273 1143 273 1147C273 1150 273 1153 273 1157C273 1160 273 1163 273 1166C274 1170 274 1173 274 1176C274 1180 274 1183 275 1186C275 1190 275 1193 276 1196C276 1200 276 1203 277 1206C277 1210 278 1213 278 1216C279 1220 279 1223 280 1226C281 1230 281 1233 282 1236C283 1239 283 1243 284 1246C285 1249 286 1252 287 1255C288 1258 289 1262 290 1265C291 1268 292 1271 293 1274C294 1277 296 1280 297 1282C298 1285 300 1288 301 1291C303 1294 304 1296 306 1299C307 1302 309 1305 311 1307C313 1310 315 1313 317 1315C320 1318 322 1321 324 1323C327 1326 330 1328 332 1331C335 1333 338 1335 341 1337C344 1339 347 1341 349 1342C352 1343 355 1344 358 1344C361 1345 364 1344 367 1344C370 1343 373 1341 375 1339C378 1337 380 1334 381 1332C381 1329 381 1326 380 1324C378 1321 374 1319 370 1317C367 1315 363 1313 361 1312C358 1310 355 1309 353 1307C350 1305 348 1304 345 1302C342 1300 340 1297 337 1295C335 1293 333 1290 331 1287C329 1285 327 1282 325 1279C323 1276 322 1273 321 1270C320 1267 320 1263 320 1260C320 1257 320 1253 321 1250C321 1247 322 1243 323 1240C324 1237 325 1233 325 1230C326 1227 327 1224 327 1221C327 1218 328 1214 327 1212C327 1210 326 1207 324 1207C322 1207 320 1210 317 1212C315 1214 311 1219 309 1221C306 1224 304 1226 302 1226C300 1226 298 1224 296 1222C294 1219 293 1216 292 1213C292 1210 291 1206 291 1203C291 1200 291 1196 291 1193C291 1189 292 1186 292 1183C293 1179 293 1176 294 1172C295 1169 295 1165 295 1162C296 1159 296 1155 297 1152C297 1149 298 1146 299 1143C299 1140 300 1136 301 1133C302 1130 303 1127 304 1124C306 1121 307 1119 309 1116C310 1113 311 1109 312 1106C314 1103 313 1099 315 1097C316 1094 319 1092 321 1091C324 1089 327 1089 331 1088C334 1087 338 1087 341 1086C345 1085 348 1085 351 1084C354 1083 357 1082 360 1081C363 1080 366 1079 369 1078C372 1077 375 1076 378 1075C381 1074 384 1072 388 1071C391 1070 394 1068 397 1068C399 1069 401 1071 403 1073C404 1076 404 1080 405 1083C406 1086 406 1090 407 1093C408 1096 408 1099 409 1103C409 1106 409 1109 410 1113C410 1116 411 1119 411 1123C411 1126 412 1129 412 1133C412 1136 413 1140 413 1143C413 1146 414 1150 414 1153C415 1156 415 1160 416 1163C416 1166 417 1170 417 1173C418 1176 419 1179 419 1182C420 1186 421 1189 421 1192C422 1195 423 1198 424 1201C425 1204 426 1208 427 1211C428 1214 429 1217 430 1220C431 1223 432 1226 433 1229C434 1232 435 1235 436 1238C437 1241 439 1244 440 1247C441 1250 443 1253 444 1256C445 1259 447 1262 448 1265C450 1268 451 1271 453 1274C454 1277 456 1280 458 1282C459 1285 461 1288 463 1291C465 1294 466 1296 468 1299C470 1302 472 1304 474 1307C476 1310 479 1312 481 1315C483 1317 485 1320 488 1322C490 1324 492 1327 495 1329C498 1331 500 1333 503 1335C506 1337 508 1339 511 1341C514 1343 517 1345 520 1347C523 1348 526 1350 529 1351C532 1353 536 1354 539 1354C542 1355 545 1355 548 1355C551 1355 554 1355 557 1354C559 1353 563 1351 565 1349C567 1347 569 1344 568 1341C568 1339 565 1336 563 1334C560 1332 556 1330 553 1329C550 1328 547 1327 543 1326C540 1325 537 1325 534 1324C531 1323 528 1321 525 1320C522 1319 519 1317 517 1315C514 1313 511 1311 509 1309C507 1307 504 1304 502 1302C500 1299 498 1296 496 1293C495 1291 493 1288 492 1285C490 1282 489 1278 488 1275C487 1272 487 1269 486 1265C486 1262 485 1259 485 1255C485 1252 485 1248 486 1245C486 1242 487 1238 488 1235C489 1231 490 1228 490 1225C490 1222 488 1218 487 1217C485 1215 483 1215 480 1216C478 1218 476 1222 474 1225C472 1228 470 1233 468 1235C466 1237 464 1239 462 1239C460 1239 457 1237 455 1235C453 1233 451 1230 450 1227C448 1224 447 1221 445 1217C444 1214 443 1211 443 1207C443 1204 443 1201 443 1197C443 1194 444 1190 445 1187C446 1184 447 1180 448 1177C449 1174 450 1171 450 1167C451 1164 451 1161 451 1158C450 1155 449 1153 448 1150C446 1147 444 1145 442 1142C440 1139 437 1137 435 1134C433 1131 432 1128 430 1125C429 1122 429 1118 429 1115C429 1112 429 1108 430 1105C431 1102 432 1099 433 1096C435 1094 437 1091 439 1088C441 1086 443 1084 446 1081C448 1079 451 1077 454 1074C456 1072 459 1070 462 1068C464 1065 467 1063 470 1061C472 1058 475 1056 477 1053C479 1051 481 1048 483 1046C485 1043 487 1040 489 1037C490 1035 492 1032 494 1029C495 1026 497 1023 498 1020C500 1018 502 1015 503 1012C505 1009 506 1006 508 1004C509 1001 511 998 512 995C514 992 516 989 517 986C519 983 521 980 522 977C523 974 524 971 525 968C525 965 525 962 524 959C523 957 521 954 520 952C520 949 520 946 520 943C520 941 522 937 523 934C524 931 525 928 526 925C527 922 529 919 530 916C531 913 532 910 533 907C534 904 535 900 536 897C536 894 537 891 538 888C539 885 539 881 540 878C540 875 541 872 541 868C542 865 542 862 542 858C543 855 543 852 543 848C544 845 544 841 544 838C544 834 544 831 544 827C544 824 544 821 544 817C544 814 544 810 544 807C544 803 543 800 543 797C543 793 543 790 542 787C542 783 542 780 541 777C541 773 540 770 540 767C539 763 539 760 538 757C538 754 537 750 536 747C536 744 535 741 534 738C534 734 533 731 532 728C532 725 531 722 530 718C529 715 529 712 528 709C527 706 526 703 525 699C524 696 524 693 523 690C522 687 521 684 520 681C519 678 518 674 517 671C516 668 515 665 513 662C512 659 511 656 510 653C509 650 507 647 506 644C505 641 503 638 502 635C500 632 499 630 497 627C495 624 494 621 492 618C490 615 488 612 487 610C486 607 484 604 483 602C482 599 481 596 482 594C482 591 483 589 485 586C487 584 490 582 493 579C496 577 499 575 502 572C504 570 506 568 508 565C511 563 512 561 515 558C517 555 520 553 522 550C524 547 527 544 529 542C531 539 532 536 533 534C533 531 533 528 531 526C530 524 527 522 524 519C522 517 518 515 515 513C512 511 509 509 506 508C503 506 500 504 498 502C495 500 493 498 490 497C488 495 485 493 482 491C480 490 477 488 474 486C471 485 468 483 465 481C462 479 459 476 456 475C454 474 451 473 449 474C446 475 444 478 441 480C439 482 436 486 434 488C432 491 429 493 426 495C424 498 421 500 419 502C416 504 413 506 411 508C408 510 405 511 402 513C400 515 397 516 394 517C391 519 388 520 385 521C382 523 379 524 376 525C373 526 369 527 366 528C363 529 360 530 357 530C354 531 351 531 348 530C346 530 344 528 342 526C341 523 340 519 339 516C337 513 335 510 332 508C330 506 327 504 324 502C321 500 319 498 317 495C314 493 312 491 310 488C308 485 306 483 305 480C303 477 301 474 300 471C298 468 297 465 295 462C294 459 293 456 292 453C291 450 290 446 289 443C288 440 288 437 287 433C287 430 286 427 286 424C286 420 286 417 286 414C287 411 287 407 287 404C288 401 288 398 289 394C290 391 290 388 291 385C292 381 293 378 294 375C295 372 296 368 297 365C298 362 299 359 300 356C301 353 302 350 303 347C304 343 305 340 306 337C307 334 308 331 310 329C311 326 312 323 313 320C314 317 315 314 316 311C318 308 319 305 321 302C323 300 325 297 327 296C329 294 332 294 336 294C339 294 343 296 346 296C349 296 352 295 355 294C358 294 361 294 363 295C366 296 368 299 370 301C372 303 374 307 377 309C379 311 382 314 384 316C387 318 390 319 393 320C396 322 399 323 402 323C405 324 409 325 412 325C415 326 419 326 422 326C425 326 429 326 432 325C435 325 439 325 442 325C445 325 448 325 451 326C454 327 457 328 460 329C463 331 466 333 469 334C471 336 474 338 477 339C480 341 483 342 486 343C489 344 493 345 495 347C498 349 501 351 503 353C505 356 507 359 509 362C511 365 513 368 515 370C517 372 519 373 522 373C525 374 528 372 531 371C534 370 538 369 541 369C543 370 545 372 547 374C549 377 550 381 551 384C553 387 555 389 557 392C558 394 559 398 561 401C562 404 563 407 565 409C567 411 570 413 572 412C574 411 576 409 577 406C577 403 578 399 577 395C576 392 574 388 571 386C569 384 565 383 563 380C561 378 559 376 559 373C558 370 558 367 558 364C557 360 557 357 556 354C555 351 554 348 552 346C550 343 547 341 545 339C542 337 539 336 536 334C533 332 530 330 527 328C525 326 522 324 520 321C518 319 517 316 515 313C513 310 512 307 510 304C508 301 506 298 504 296C502 293 500 291 497 289C495 287 492 285 489 284C486 283 482 283 480 282C477 281 475 279 473 277C472 275 472 270 471 267C469 264 467 262 466 259C464 257 462 255 461 252C460 249 461 246 462 243C462 241 463 237 462 236C461 235 458 235 455 235C453 236 448 239 445 241C442 243 440 246 438 248C435 250 433 253 431 254C428 256 425 257 422 257C418 257 414 256 411 255C408 254 405 252 404 250C402 248 403 245 404 242C406 240 410 237 412 234C414 231 417 229 418 227C419 225 418 224 416 222C414 221 410 221 407 220C404 219 400 218 399 216C397 215 396 213 397 210C397 208 399 205 401 202C403 199 405 196 407 193C409 190 411 188 413 185C414 183 416 180 417 178C418 175 419 172 420 169C421 166 422 163 423 160C424 157 424 153 425 150C425 146 425 143 425 140C424 136 423 133 422 130C421 127 419 124 417 121C415 119 412 116 410 114C407 113 404 111 401 111C399 111 396 111 394 113C392 114 390 117 389 120C388 123 387 126 386 130C385 133 385 137 384 140C384 143 384 147 384 150C384 153 385 156 385 159C386 162 387 165 387 168C387 171 386 175 385 178C384 181 382 184 381 186C379 188 377 190 374 191C372 193 369 194 367 196C364 197 361 199 359 202C356 204 353 207 350 209C348 211 345 213 343 214C340 214 338 214 336 212C334 211 333 208 332 205C330 203 329 199 329 196C328 192 328 189 328 185C328 182 329 179 329 175C329 172 329 168 329 165C328 162 328 159 328 155C327 152 326 149 326 146C325 143 324 140 323 137C322 134 321 130 319 127C318 124 317 121 316 118C314 115 313 112 312 109C310 106 309 103 307 100C305 97 304 94 302 92C300 89 299 86 297 83C295 81 293 78 291 76C289 73 287 71 284 69C282 67 280 65 277 63C275 61 272 59 270 57C267 55 264 53 261 52C258 50 255 49 252 48C249 48 246 47 243 48ZM328 930C331 930 334 930 337 931C340 931 343 932 346 932C349 933 352 934 355 935C358 937 361 938 364 939C367 941 370 943 373 945C375 947 378 949 381 951C384 953 386 956 389 958C391 961 394 964 396 966C399 969 401 972 403 975C405 977 407 980 409 983C410 986 412 989 413 992C415 995 416 998 416 1000C417 1003 417 1006 416 1008C415 1010 413 1012 411 1014C408 1016 405 1018 402 1019C399 1021 396 1022 393 1023C390 1025 386 1026 383 1027C380 1028 377 1029 373 1030C370 1031 367 1032 364 1033C361 1034 358 1035 355 1035C351 1036 348 1037 345 1038C342 1038 339 1039 336 1039C333 1040 330 1040 326 1040C323 1040 320 1040 317 1041C313 1041 310 1041 306 1042C303 1042 299 1043 296 1043C292 1044 289 1044 286 1044C283 1044 280 1043 278 1041C276 1040 274 1038 272 1035C271 1033 270 1030 269 1027C268 1024 267 1021 267 1017C266 1014 266 1010 266 1007C266 1003 266 999 266 996C267 992 267 989 267 985C268 982 268 978 269 975C270 972 271 969 272 966C274 963 275 960 277 957C279 955 281 952 283 950C285 947 288 945 290 943C293 941 296 940 299 938C302 937 305 935 308 934C311 933 315 932 318 932C321 931 324 931 328 930ZM250 494C251 494 253 494 255 495C256 496 258 497 259 498C261 499 262 501 264 502C266 503 267 504 269 505C271 506 273 507 274 508C276 509 278 509 280 511C281 512 283 513 284 514C286 516 287 517 288 518C289 520 289 521 289 522C289 524 288 525 287 526C286 527 284 528 283 528C281 529 279 529 277 529C275 529 274 529 272 529C270 528 268 528 266 527C265 526 263 526 261 525C259 524 258 524 256 523C254 523 253 522 251 521C250 521 248 520 246 519C245 518 243 516 242 515C241 513 239 512 239 510C238 508 238 507 238 505C238 503 239 501 240 500C241 498 243 497 245 496C246 495 248 494 250 494ZM267 309C270 309 273 308 275 309C277 310 279 312 279 315C279 317 278 321 277 325C276 328 274 331 273 334C271 337 269 340 268 343C266 346 265 349 263 352C262 355 261 358 260 361C259 364 258 367 257 370C257 373 256 377 255 380C255 383 254 386 253 389C253 392 252 396 252 399C251 402 250 406 250 409C249 412 249 416 248 419C248 422 248 426 248 429C247 433 247 436 248 440C248 443 248 446 249 450C249 453 250 457 250 460C251 464 251 467 251 470C251 474 251 477 249 479C248 481 246 483 244 484C241 484 239 483 236 482C234 480 231 478 229 475C227 472 225 469 223 466C221 463 219 460 218 457C217 454 216 451 215 448C214 445 213 442 212 439C211 435 210 432 210 429C209 426 208 423 207 420C207 416 206 413 206 410C205 407 205 403 205 400C205 397 205 393 205 390C205 387 206 383 206 380C207 377 208 373 208 370C209 367 211 364 212 361C213 357 215 354 216 351C218 348 220 345 221 343C223 340 225 337 227 335C230 332 232 330 234 327C237 325 239 323 242 321C244 319 247 317 250 316C252 314 255 313 258 312C261 311 264 310 267 309Z"/></svg>
+
+	<section class="section" id="opening">
+		<div class="wrap">
+			<div class="head" data-reveal>
+				<span class="label"><span class="num">II.</span>Нээлт</span>
+			</div>
+			<div class="opening__grid">
+				<div class="date" data-reveal>
+					<span class="date__day">09</span>
+					<span class="date__mo"><span>XII</span><span>2026</span><span>Лхагва гараг</span></span>
+				</div>
+				<dl class="facts" data-reveal style="--d:1">
+					<div class="fact"><dt class="label">Цаг</dt><dd class="is-red">15:00</dd></div>
+					<div class="fact">
+						<dt class="label">Байршил</dt>
+						<dd><a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%9C%D0%BE%D0%BD%D0%B3%D0%BE%D0%BB%D1%8B%D0%BD%20%D1%83%D1%80%D0%B0%D0%BD%20%D0%B7%D1%83%D1%80%D0%B3%D0%B8%D0%B9%D0%BD%20%D0%B3%D0%B0%D0%BB%D0%B5%D1%80%D0%B5%D0%B9" target="_blank" rel="noopener">Монголын уран зургийн галерей</a>
+						<small>Үзэсгэлэнгийн их танхим</small></dd>
+					</div>
+				</dl>
+			</div>
+			<div class="sponsor" data-reveal>
+				<span class="label">Ивээн тэтгэгч</span>
+				<picture>
+					<source type="image/webp" srcset="asset/web/sponsor-topdonj.webp">
+					<img class="sponsor__logo" src="asset/web/sponsor-topdonj.png" width="374" height="336" alt="ТОП ДОНЖ ХХК — Top Donj Mongolian Cashmere" loading="lazy" decoding="async">
+				</picture>
+			</div>
+		</div>
+	</section>
+
+	<section class="section" id="rsvp">
+		<div class="wrap">
+			<div class="head" data-reveal>
+				<span class="label"><span class="num">III.</span>Хариу мэдэгдэх</span>
+			</div>
+			<p class="rsvp__line" data-reveal>Хүндэт таныг хүндэтгэн <span>урьж</span> байна.</p>
+			<div class="actions" data-reveal style="--d:1">
+				<a class="btn" href="tel:+97699107199">
+					<span class="label">Утсаар баталгаажуулах</span>
+					<span class="btn__main">9910 7199 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg></span>
+				</a>
+				<a class="btn" target="_blank" rel="noopener" data-cal
+					href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%A5%D2%AF%D0%BB%D0%B3%D0%B8%D0%B9%D0%BD%20%D0%B7%D0%B0%D1%8F%D0%B0%20%E2%80%94%20%D0%A1.%20%D0%91%D0%B0%D1%82%D1%86%D0%BE%D0%BE%D0%B6%D0%B8%D0%B9%D0%BD%20%D2%AF%D0%B7%D1%8D%D1%81%D0%B3%D1%8D%D0%BB%D1%8D%D0%BD%D0%B3%D0%B8%D0%B9%D0%BD%20%D0%BD%D1%8D%D1%8D%D0%BB%D1%82&amp;dates=20261209T070000Z/20261209T090000Z&amp;location=%D0%9C%D0%BE%D0%BD%D0%B3%D0%BE%D0%BB%D1%8B%D0%BD%20%D1%83%D1%80%D0%B0%D0%BD%20%D0%B7%D1%83%D1%80%D0%B3%D0%B8%D0%B9%D0%BD%20%D0%B3%D0%B0%D0%BB%D0%B5%D1%80%D0%B5%D0%B9&amp;details=%D0%A3%D1%82%D0%B0%D1%81%3A%2099107199">
+					<span class="label">Сануулга</span>
+					<span class="btn__main">Календарт нэмэх <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg></span>
+				</a>
+			</div>
+		</div>
+	</section>
+</div>
+
+</main>
+
+<footer class="wrap">
+	<div class="foot">
+		<span class="label">© 2026 · С. Батцоож</span>
+		<svg class="foot__mark" viewBox="73 41 511 1321" aria-hidden="true"><use href="#horse"/></svg>
+	</div>
+</footer>
+
+<script>
+(() => {
+	"use strict";
+	const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+	const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+	const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+
+	/* ---------- reveal on scroll ---------- */
+	const reveal = [...document.querySelectorAll("[data-reveal]")];
+	if (!("IntersectionObserver" in window) || reduce) reveal.forEach((el) => el.classList.add("is-in"));
+	else {
+		const io = new IntersectionObserver((es) => es.forEach((e) => {
+			if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+		}), { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
+		reveal.forEach((el) => io.observe(el));
+	}
+
+	/* ---------- split text into words (keeps spaces; screen readers read the original) ---------- */
+	document.querySelectorAll("[data-split]").forEach((el) => {
+		el.setAttribute("aria-label", el.textContent.trim());
+		el.innerHTML = el.textContent.trim().split(/\s+/)
+			.map((w) => `<span class="w" aria-hidden="true">${w}</span>`).join(" ");
+	});
+	// number the words per panel so they are written one after another
+	document.querySelectorAll("[data-panel]").forEach((p) => {
+		const ws = [...p.querySelectorAll(".w")];
+		ws.forEach((w, i) => w.style.setProperty("--i", i));
+		// pace: ~2.2 s for the whole panel, but never faster than 110 ms or slower than 320 ms a word
+		p.style.setProperty("--gap", Math.round(Math.min(320, Math.max(110, 2200 / ws.length))) + "ms");
+	});
+
+	/* ---------- hero: the film folds into the painting's place ---------- */
+	const intro = document.querySelector("[data-intro]");
+	const frame = intro.querySelector("[data-frame]");
+	const slot = intro.querySelector("[data-slot]");
+	const vidA = frame.querySelector(".frame__a");
+	const vidB = frame.querySelector(".frame__b");
+	const shade = frame.querySelector(".frame__shade");
+	const ftext = frame.querySelector(".frame__text");
+	const wide = matchMedia("(min-aspect-ratio: 4/5)").matches;
+	const saveData = !!(navigator.connection && navigator.connection.saveData);
+	const still = reduce || saveData;
+	const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+	const lerp = (a, b, t) => a + (b - a) * t;
+
+	if (!wide) { vidA.remove(); vidB.style.opacity = 1; }
+	const films = [...frame.querySelectorAll("video")];
+	if (still) films.forEach((v) => { v.removeAttribute("autoplay"); v.preload = "none"; v.pause(); });
+	else films[0].play().catch(() => {});
+	let bStarted = !wide;
+	if (!wide && !still) vidB.play().catch(() => {});
+
+	function renderIntro() {
+		const r = intro.getBoundingClientRect();
+		const t = clamp(-r.top / (r.height - innerHeight));
+		const e = ease(t);
+		const s = slot.getBoundingClientRect();
+		const pin = frame.parentElement.getBoundingClientRect();   // frame is positioned inside the pin
+		frame.style.left = lerp(0, s.left - pin.left, e) + "px";
+		frame.style.top = lerp(0, s.top - pin.top, e) + "px";
+		frame.style.width = lerp(innerWidth, s.width, e) + "px";
+		frame.style.height = lerp(innerHeight, s.height, e) + "px";
+		frame.style.setProperty("--e", e.toFixed(3));
+		const textOut = 1 - clamp(e * 2.6);
+		ftext.style.opacity = textOut.toFixed(3);
+		shade.style.opacity = (1 - clamp(e * 1.6)).toFixed(3);
+		intro.style.setProperty("--k", clamp((e - 0.35) / 0.45).toFixed(3));
+		if (wide) {
+			const b = clamp((e - 0.3) / 0.45);
+			vidB.style.opacity = b.toFixed(3);
+			if (!bStarted && e > 0.12 && !still) { bStarted = true; vidB.play().catch(() => {}); }
+		}
+		// films rest while the hero is off-screen
+		if (!still) {
+			const visible = r.bottom > 0;
+			films.forEach((v) => (visible ? (v === vidB && !bStarted) || v.play().catch(() => {}) : v.pause()));
+		}
+	}
+
+	/* ---------- scroll story ---------- */
+	const story = document.querySelector(".story");
+	const panels = [...story.querySelectorAll("[data-panel]")];
+	const bgs = [...story.querySelectorAll("[data-bg]")];
+	const works = [...story.querySelectorAll(".work")];
+	const counter = story.querySelector("[data-counter]");
+	const bar = story.querySelector(".progress");
+	const words = panels.map((p) => [...p.querySelectorAll(".w")]);
+	const N = panels.length;
+	let step = -1;
+
+	function setStep(s) {
+		if (s === step) return;
+		step = s;
+		bgs.forEach((b, i) => b.classList.toggle("is-on", i === s));
+		works.forEach((w, i) => {
+			const pos = i === s ? "current" : i === (s + 1) % N ? "next" : "prev";
+			w.dataset.pos = pos;
+			w.setAttribute("aria-hidden", pos === "current" ? "false" : "true");
+		});
+		counter.textContent = String(s + 1).padStart(2, "0");
+	}
+
+	function storyProgress() {
+		const r = story.getBoundingClientRect();
+		return clamp(-r.top / (r.height - innerHeight));
+	}
+
+	/* each panel is written once, word by word; while it is being written the page holds still */
+	const typed = new Set();
+	let locked = false;
+	const block = (e) => { if (locked) e.preventDefault(); };
+	const keys = new Set(["ArrowDown", "ArrowUp", "PageDown", "PageUp", " ", "Home", "End", "Spacebar"]);
+	const blockKeys = (e) => { if (locked && keys.has(e.key)) e.preventDefault(); };
+	addEventListener("wheel", block, { passive: false });
+	addEventListener("touchmove", block, { passive: false });
+	addEventListener("keydown", blockKeys);
+
+	function type(s, hold) {
+		typed.add(s);
+		panels[s].classList.add("is-typed");
+		if (!hold || reduce) return;
+		const n = words[s].length;
+		const gap = parseFloat(panels[s].style.getPropertyValue("--gap")) || 180;
+		const ms = Math.min(3000, Math.max(1600, n * gap + 700));
+		locked = true;
+		setTimeout(() => (locked = false), ms);
+	}
+
+	let lastY = scrollY;
+	function renderStory() {
+		const p = storyProgress();
+		const s = Math.min(N - 1, Math.floor(p * N + 1e-4));
+		setStep(s);
+		bar.style.setProperty("--p", p.toFixed(4));
+		const r = story.getBoundingClientRect();
+		const pinned = r.top <= 1 && r.bottom >= innerHeight - 1;
+		const down = scrollY >= lastY;
+		lastY = scrollY;
+		if (!typed.has(s) && (pinned || reduce)) type(s, pinned && down);
+	}
+
+	// arrows and side paintings scroll to the matching slice
+	const goTo = (s) => {
+		s = (s + N) % N;
+		const top = story.getBoundingClientRect().top + scrollY;
+		const range = story.offsetHeight - innerHeight;
+		scrollTo({ top: top + range * ((s + 0.62) / N), behavior: reduce ? "auto" : "smooth" });
+	};
+	story.querySelector("[data-prev]").addEventListener("click", () => goTo(step - 1));
+	story.querySelector("[data-next]").addEventListener("click", () => goTo(step + 1));
+	works.forEach((w, i) => w.addEventListener("click", () => { if (w.dataset.pos !== "current") goTo(i); }));
+
+	/* ---------- the horse draws itself across the finale ---------- */
+	const finale = document.querySelector(".finale");
+	const horse = finale.querySelector(".finale__horse path");
+	function renderHorse() {
+		if (reduce) return;
+		const r = finale.getBoundingClientRect();
+		const q = clamp((innerHeight - r.top) / (r.height * 0.85));
+		horse.style.setProperty("--draw", (1 - q).toFixed(4));
+	}
+
+	/* rules end just before the drawing: sample the traced path, find where it first crosses each rule */
+	const ruleEls = [...finale.querySelectorAll(".head, .fact, .actions")];
+	const lastFact = finale.querySelector(".fact:last-child");
+	let samples = null;
+	function cutRules() {
+		const m = horse.getScreenCTM();
+		if (!m) return;
+		if (!samples) {
+			const L = horse.getTotalLength();
+			samples = Array.from({ length: 2400 }, (_, i) => horse.getPointAtLength((L * i) / 2399));
+		}
+		const fr = finale.getBoundingClientRect();
+		const pts = samples.map((p) => ({ x: m.a * p.x + m.c * p.y + m.e - fr.left, y: m.b * p.x + m.d * p.y + m.f - fr.top }));
+		// position of an element inside the finale, ignoring reveal transforms
+		const rel = (el) => {
+			let x = 0, y = 0;
+			for (let n = el; n && n !== finale; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; }
+			return { x, y, w: el.offsetWidth, h: el.offsetHeight };
+		};
+		const firstCross = (y, x0, x1) => {
+			let best = Infinity;
+			for (let i = 1; i < pts.length; i++) {
+				const a = pts[i - 1], b = pts[i];
+				if (Math.hypot(b.x - a.x, b.y - a.y) > 60) continue;          // jump between sub-paths
+				if ((a.y - y) * (b.y - y) > 0 || a.y === b.y) continue;       // does not cross this height
+				const x = a.x + ((y - a.y) / (b.y - a.y)) * (b.x - a.x);
+				if (x > x0 && x < x1 && x < best) best = x;
+			}
+			return best;
+		};
+		const len = (box, y) => {
+			const x = firstCross(y, box.x, box.x + box.w);
+			return x === Infinity ? "" : Math.max(0, x - box.x - 14) + "px";
+		};
+		ruleEls.forEach((el) => {
+			const b = rel(el);
+			el.style.setProperty("--rw", len(b, b.y) || "100%");
+		});
+		const lb = rel(lastFact);
+		lastFact.style.setProperty("--rwb", len(lb, lb.y + lb.h) || "100%");
+	}
+	let rt = 0;
+	const recut = () => { clearTimeout(rt); rt = setTimeout(cutRules, 120); };
+	addEventListener("resize", recut);
+	addEventListener("load", cutRules);
+	if (document.fonts) document.fonts.ready.then(cutRules);
+	cutRules();
+
+	let ticking = false;
+	const onScroll = () => {
+		if (ticking) return;
+		ticking = true;
+		requestAnimationFrame(() => { ticking = false; renderIntro(); renderStory(); renderHorse(); });
+	};
+	addEventListener("scroll", onScroll, { passive: true });
+	addEventListener("resize", onScroll);
+	renderIntro(); renderStory(); renderHorse();
+
+	/* ---------- gentle pointer tilt on the painting in front (desktop only) ---------- */
+	if (fine && !reduce) {
+		const stage = story.querySelector("[data-stage]");
+		let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+		const loop = () => {
+			cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+			const inner = works[step].querySelector(".work__inner");
+			inner.style.setProperty("--rz", cx.toFixed(2) + "deg");
+			inner.style.setProperty("--rx", cy.toFixed(2) + "deg");
+			raf = Math.abs(tx - cx) > 0.01 || Math.abs(ty - cy) > 0.01 ? requestAnimationFrame(loop) : 0;
+		};
+		const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+		stage.addEventListener("mousemove", (e) => {
+			const r = works[step].getBoundingClientRect();
+			tx = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1) * 5;
+			ty = -clamp((e.clientY - r.top) / r.height * 2 - 1, -1, 1) * 4;
+			kick();
+		});
+		stage.addEventListener("mouseleave", () => { tx = 0; ty = 0; kick(); });
+	}
+
+	/* ---------- one calendar button: Apple → static .ics, others → Google Calendar ---------- */
+	if (/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)) {
+		const cal = document.querySelector("[data-cal]");
+		cal.href = "asset/khulgiin-zayaa.ics";
+		cal.removeAttribute("target");
+	}
+})();
+</script>
+</body>
+</html>
