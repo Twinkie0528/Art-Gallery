@@ -561,7 +561,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 			<div class="head" data-reveal>
 				<span class="label"><span class="num">III.</span>Хариу мэдэгдэх</span>
 			</div>
-			<p class="rsvp__line" data-reveal>Хүндэт таныг хүндэтгэн <span>урьж</span> байна.</p>
+			<p class="rsvp__line" data-reveal>Хүндэт таныг <span>урьж</span> байна.</p>
 			<div class="rsvp" data-reveal style="--d:1">
 				<div data-rsvp-ask>
 					<p class="rsvp__q">Та ирэх боломжтой юу?</p>
@@ -602,7 +602,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 		<input type="hidden" name="attending" value="Очно">
 		<p hidden><label>Үүнийг бөглөхгүй орхино уу <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 		<span class="label">Хүлгийн заяа · 12.09</span>
-		<h2 class="modal__title" id="rsvp-title">Таныг <span>хүлээж</span> байна</h2>
+		<h2 class="modal__title" id="rsvp-title">Ирэхээ <span>баталгаажуулах</span></h2>
 		<p class="modal__sub" data-sub>Нэр, утасны дугаараа үлдээнэ үү.</p>
 		<label class="field">
 			<span class="label">Овог нэр</span>
@@ -894,7 +894,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 		const showDone = (r) => {
 			const first = r.name.trim().split(/\s+/).pop();
 			msg.innerHTML = r.attending === "Очно"
-				? `Баярлалаа, ${esc(first)}. Таныг 12 сарын 9-нд хүлээж байна.`
+				? `Баярлалаа, ${esc(first)}. Таны ирэхийг тэмдэглэлээ.`
 				: `Баярлалаа, ${esc(first)}. Хариуг тань хүлээн авлаа.`;
 			ask.hidden = true;
 			done.hidden = false;
@@ -904,7 +904,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 		rsvp.querySelectorAll("[data-attend]").forEach((b) => b.addEventListener("click", () => {
 			const yes = b.dataset.attend === "Очно";
 			f("attending").value = b.dataset.attend;
-			title.innerHTML = yes ? "Таныг <span>хүлээж</span> байна" : "Харамсалтай <span>байна</span>";
+			title.innerHTML = yes ? "Ирэхээ <span>баталгаажуулах</span>" : "Харамсалтай <span>байна</span>";
 			sub.textContent = yes ? "Нэр, утасны дугаараа үлдээнэ үү." : "Хэн хариу өгснийг мэдэхийн тулд нэрээ үлдээнэ үү.";
 			phone.hidden = !yes;
 			f("phone").disabled = !yes;
