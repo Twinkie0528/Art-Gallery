@@ -318,6 +318,42 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .btn__main { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: clamp(1.55rem, 2.2vw, 2rem); font-weight: 600; line-height: 1.15; }
 .btn svg { flex: none; width: 18px; height: 18px; stroke: currentColor; stroke-width: 1.3; fill: none; }
 
+/* RSVP form (Netlify Forms) */
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.rsvp { max-width: 820px; }
+.rsvp fieldset { border: 0; min-width: 0; }
+label.btn { cursor: pointer; }
+.btn:has(input:checked) { color: var(--canvas); padding-left: 22px; }
+.btn:has(input:checked)::before { transform: scaleY(1); }
+.btn:has(input:checked) .label { color: rgba(243, 238, 230, 0.85); }
+.btn:has(input:focus-visible) { outline: 1px solid var(--ink); outline-offset: 4px; }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+.field { display: flex; flex-direction: column; gap: 6px; padding-top: 22px; }
+.field--wide { grid-column: 1 / -1; padding-top: 28px; }
+.field input[type="text"], .field input[type="tel"] {
+	font: inherit; font-size: clamp(1.4rem, 1.9vw, 1.7rem); font-weight: 600; color: var(--ink);
+	background: transparent; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0;
+	padding: 4px 0 10px; outline: none; transition: border-color 400ms var(--ease);
+}
+.field input::placeholder { color: rgba(36, 33, 30, 0.32); }
+.field input:focus { border-color: var(--ink); }
+.field input:user-invalid { border-color: var(--red); }
+.seg { display: flex; flex-wrap: wrap; margin-top: 6px; }
+.seg label { position: relative; min-width: 52px; height: 52px; padding-inline: 12px; display: grid; place-items: center; border: 1px solid var(--rule); margin-left: -1px; font-size: 1.35rem; font-weight: 600; cursor: pointer; transition: background 300ms var(--ease), color 300ms var(--ease); }
+.seg label:first-child { margin-left: 0; }
+.seg label:has(input:checked) { background: var(--ink); color: var(--canvas); border-color: var(--ink); z-index: 1; }
+.seg label:has(input:focus-visible) { outline: 1px solid var(--ink); outline-offset: 3px; z-index: 2; }
+.btn--send { width: 100%; margin-top: clamp(28px, 3.4vw, 40px); border-top: 1px solid var(--ink); text-align: left; }
+.btn--send:disabled { opacity: 0.55; pointer-events: none; }
+.rsvp__status { min-height: 1.6em; margin-top: 10px; font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--red); }
+.rsvp__done { max-width: 820px; padding-top: 22px; border-top: 1px solid var(--ink); font-size: clamp(1.7rem, 2.8vw, 2.5rem); font-weight: 500; line-height: 1.2; }
+.rsvp__done span { color: var(--red); }
+.rsvp__more { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: clamp(28px, 3.4vw, 40px); max-width: 820px; }
+.rsvp__more a { display: inline-flex; flex-direction: column; gap: 4px; }
+.rsvp__more a span:last-child { font-size: clamp(1.2rem, 1.5vw, 1.4rem); font-weight: 600; border-bottom: 1px solid var(--rule); transition: border-color 500ms var(--ease); align-self: flex-start; }
+.rsvp__more a:hover span:last-child { border-color: var(--ink); }
+
 .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px calc(24px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule); }
 .foot__mark { height: 30px; width: auto; fill: var(--red); }
 
@@ -350,7 +386,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 	.fact { grid-template-columns: 1fr; gap: 4px; }
 	.actions { grid-template-columns: 1fr; }
 	.btn + .btn { padding-left: 0; border-left: 0; border-top: 1px solid var(--rule); }
-	.btn:hover { padding-left: 16px; }
+	.btn:hover, .btn:has(input:checked) { padding-left: 16px; }
+	/* attend / decline stay side by side on phones */
+	.actions--choice { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.actions--choice .btn + .btn { padding-left: 16px; border-top: 0; border-left: 1px solid var(--rule); }
+	.fields { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -504,15 +544,60 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 				<span class="label"><span class="num">III.</span>Хариу мэдэгдэх</span>
 			</div>
 			<p class="rsvp__line" data-reveal>Хүндэт таныг хүндэтгэн <span>урьж</span> байна.</p>
-			<div class="actions" data-reveal style="--d:1">
-				<a class="btn" href="tel:+97699107199">
-					<span class="label">Утсаар баталгаажуулах</span>
-					<span class="btn__main">9910 7199 <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg></span>
+			<form class="rsvp" name="rsvp" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-reveal style="--d:1">
+				<input type="hidden" name="form-name" value="rsvp">
+				<p hidden><label>Үүнийг бөглөхгүй орхино уу <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+				<fieldset>
+					<legend class="sr">Та ирэх үү?</legend>
+					<div class="actions actions--choice">
+						<label class="btn">
+							<input class="sr" type="radio" name="attending" value="Ирнэ" required>
+							<span class="label">Хариу</span>
+							<span class="btn__main">Ирнэ</span>
+						</label>
+						<label class="btn">
+							<input class="sr" type="radio" name="attending" value="Ирэхгүй">
+							<span class="label">Хариу</span>
+							<span class="btn__main">Ирэх боломжгүй</span>
+						</label>
+					</div>
+				</fieldset>
+				<div class="fields">
+					<label class="field">
+						<span class="label">Овог нэр</span>
+						<input type="text" name="name" autocomplete="name" required maxlength="80" placeholder="Таны нэр">
+					</label>
+					<label class="field">
+						<span class="label">Утасны дугаар</span>
+						<input type="tel" name="phone" autocomplete="tel" inputmode="tel" required pattern="[0-9+ \-]{8,16}" maxlength="16" placeholder="9910 7199">
+					</label>
+					<div class="field field--wide" role="radiogroup" aria-labelledby="guests-l" data-guests>
+						<span class="label" id="guests-l">Хэдүүлээ ирэх вэ</span>
+						<div class="seg">
+							<label><input class="sr" type="radio" name="guests" value="1" checked>1</label>
+							<label><input class="sr" type="radio" name="guests" value="2">2</label>
+							<label><input class="sr" type="radio" name="guests" value="3">3</label>
+							<label><input class="sr" type="radio" name="guests" value="4">4</label>
+							<label><input class="sr" type="radio" name="guests" value="5+">5+</label>
+						</div>
+					</div>
+				</div>
+				<button class="btn btn--send" type="submit">
+					<span class="label">Баталгаажуулах</span>
+					<span class="btn__main">Хариу илгээх <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg></span>
+				</button>
+				<p class="rsvp__status" role="status" aria-live="polite"></p>
+			</form>
+			<p class="rsvp__done" hidden tabindex="-1"></p>
+			<div class="rsvp__more" data-reveal style="--d:2">
+				<a href="tel:+97699107199">
+					<span class="label">Асуух зүйл байвал</span>
+					<span>9910 7199</span>
 				</a>
-				<a class="btn" target="_blank" rel="noopener" data-cal
+				<a target="_blank" rel="noopener" data-cal
 					href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%D0%A5%D2%AF%D0%BB%D0%B3%D0%B8%D0%B9%D0%BD%20%D0%B7%D0%B0%D1%8F%D0%B0%20%E2%80%94%20%D0%A1.%20%D0%91%D0%B0%D1%82%D1%86%D0%BE%D0%BE%D0%B6%D0%B8%D0%B9%D0%BD%20%D2%AF%D0%B7%D1%8D%D1%81%D0%B3%D1%8D%D0%BB%D1%8D%D0%BD%D0%B3%D0%B8%D0%B9%D0%BD%20%D0%BD%D1%8D%D1%8D%D0%BB%D1%82&amp;dates=20261209T070000Z/20261209T090000Z&amp;location=%D0%9C%D0%BE%D0%BD%D0%B3%D0%BE%D0%BB%D1%8B%D0%BD%20%D1%83%D1%80%D0%B0%D0%BD%20%D0%B7%D1%83%D1%80%D0%B3%D0%B8%D0%B9%D0%BD%20%D0%B3%D0%B0%D0%BB%D0%B5%D1%80%D0%B5%D0%B9&amp;details=%D0%A3%D1%82%D0%B0%D1%81%3A%2099107199">
 					<span class="label">Сануулга</span>
-					<span class="btn__main">Календарт нэмэх <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 14 14 4M6 4h8v8"/></svg></span>
+					<span>Календарт нэмэх</span>
 				</a>
 			</div>
 		</div>
@@ -774,6 +859,49 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 		const cal = document.querySelector("[data-cal]");
 		cal.href = "asset/khulgiin-zayaa.ics";
 		cal.removeAttribute("target");
+	}
+
+	/* ---------- RSVP: Netlify Forms, sent in place (works without JS as a plain POST too) ---------- */
+	const form = document.querySelector("form.rsvp");
+	if (form) {
+		const done = document.querySelector(".rsvp__done");
+		const status = form.querySelector(".rsvp__status");
+		const send = form.querySelector(".btn--send");
+		const guests = form.querySelector("[data-guests]");
+		const syncGuests = () => {
+			const no = form.elements.namedItem("attending").value === "Ирэхгүй";
+			guests.hidden = no;
+			guests.querySelectorAll("input").forEach((i) => { i.disabled = no; });
+			recut();
+		};
+		form.addEventListener("change", (e) => { if (e.target.name === "attending") syncGuests(); });
+
+		form.addEventListener("submit", async (e) => {
+			e.preventDefault();
+			if (!form.reportValidity()) return;
+			send.disabled = true;
+			status.textContent = "Илгээж байна…";
+			try {
+				const res = await fetch("/", {
+					method: "POST",
+					headers: { "Content-Type": "application/x-www-form-urlencoded" },
+					body: new URLSearchParams(new FormData(form)).toString(),
+				});
+				if (!res.ok) throw new Error(res.status);
+				const name = form.elements.namedItem("name").value.trim().split(/\s+/).pop();
+				const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+				done.innerHTML = form.elements.namedItem("attending").value === "Ирнэ"
+					? `Баярлалаа, ${esc(name)}. Таныг <span>12 сарын 9-нд</span> хүлээж байна.`
+					: `Баярлалаа, ${esc(name)}. Хариуг тань хүлээн авлаа.`;
+				form.hidden = true;
+				done.hidden = false;
+				done.focus({ preventScroll: true });
+				recut();
+			} catch {
+				status.textContent = "Илгээж чадсангүй. Дахин оролдох эсвэл 9910 7199 дугаарт залгана уу.";
+				send.disabled = false;
+			}
+		});
 	}
 })();
 </script>
